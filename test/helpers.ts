@@ -65,7 +65,7 @@ export const event = (over: Record<string, unknown> = {}) => ({
   type: 'gate.decided',
   occurred_at: '2026-11-23T10:00:00Z',
   source: 'pdi',
-  contract_version: '0.16.0',
+  contract_version: '0.27.0',
   payload: { change: 'CHG-1' },
   ...over,
 });
