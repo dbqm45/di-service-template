@@ -18,7 +18,7 @@ Hetzner Cloud z Docker Compose i Caddy (TLS).
 | Baza | `src/db/`, `migrations/` | pula połączeń, migracje SQL `NNN_opis.sql` w transakcjach pod blokadą (wzorzec ShipScope) |
 | Kontrakt | `contract/`, `tools/contract-pin.json`, `tools/sync-contract.ts` | przypięta kopia `dbqm45/di-contract` (dziś 0.16.0), sprawdzana bajt w bajt w CI |
 | CI | `.github/workflows/ci.yml` | tytuł PR (Conventional Commits), typy, testy z Postgresem, kopia kontraktu, budowa obrazu |
-| Wydania | `.github/workflows/release.yml`, `scripts/` | wersja z Conventional Commits po każdym scaleniu, `CHANGELOG.md`, tag `vX.Y.Z`, GitHub Release (RELEASING.md) |
+| Wydania | `.github/workflows/release.yml`, `scripts/` | wersja z Conventional Commits po każdym scaleniu, `CHANGELOG.md`, tag `vX.Y.Z`, GitHub Release (RELEASING.md); obraz po teście (start, migracja, `/health`) w `ghcr.io/<właściciel>/<repo>` jako `:latest`, `:sha-<commit>` i `:X.Y.Z` |
 | Wdrożenie | `Dockerfile`, `compose.yaml`, `Caddyfile` | usługa, Postgres i Caddy na jednej maszynie |
 | Instrukcje dla agentów | `CLAUDE.md` | zasady pracy w repo usługi |
 
