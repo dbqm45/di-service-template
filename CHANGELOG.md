@@ -2,6 +2,12 @@
 
 Notable changes, newest first. Entries are written by `npm run release` from Conventional Commits (RELEASING.md).
 
+## [0.1.3] - 2026-11-30
+
+### Added
+
+- pin the suite contract 0.27.0 (#5)
+
 ## [0.1.2] - 2026-11-23
 
 ### Added
