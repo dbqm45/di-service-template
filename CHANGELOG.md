@@ -2,6 +2,12 @@
 
 Notable changes, newest first. Entries are written by `npm run release` from Conventional Commits (RELEASING.md).
 
+## [0.1.5] - 2026-12-01
+
+### Added
+
+- **auth:** count only the roles a token gives in the organization (#7)
+
 ## [0.1.4] - 2026-12-01
 
 ### Added
