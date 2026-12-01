@@ -66,7 +66,7 @@ test('requireRoleIn checks the roles in the organization of the request, never a
   assert.equal((await as(twoOrgs, 'acme')).statusCode, 200);
   assert.equal((await as(twoOrgs, 'globex')).statusCode, 403, 'an editor of acme is a viewer in globex');
   assert.equal((await as(twoOrgs, 'initech')).statusCode, 403);
-  assert.equal((await as(token(), 'acme')).statusCode, 200, 'a token with a list still works (realm-wide roles, transition)');
+  assert.equal((await as(token(), 'acme')).statusCode, 403, 'realm-wide roles never count in an organization (step 6)');
 });
 
 test('requireHuman refuses an agent whatever its roles', async () => {
