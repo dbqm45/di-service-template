@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildApp, requireHuman, requireIdentity, requireRole, requireService } from '../src/app.ts';
+import { buildApp, requireHuman, requireIdentity, requireRole, requireRoleIn, requireService } from '../src/app.ts';
 import { createVerifier } from '../src/auth/oidc.ts';
 import { loadVocabulary } from '../src/events/envelope.ts';
 import { sign } from '../src/events/signature.ts';
@@ -56,6 +56,17 @@ test('requireRole lets in only the named roles', async () => {
   const auth = { authorization: `Bearer ${token()}` };
   assert.equal((await app.inject({ url: '/api/admin', headers: auth })).statusCode, 403);
   assert.equal((await app.inject({ url: '/api/edit', headers: auth })).statusCode, 200);
+});
+
+test('requireRoleIn checks the roles in the organization of the request, never another one', async () => {
+  const { app, verifier } = setup();
+  app.get('/api/o/:org/edit', { preHandler: [requireIdentity(verifier), requireRoleIn((r) => (r.params as { org: string }).org, 'editor')] }, async () => ({ ok: true }));
+  const twoOrgs = token({ organization: { acme: { resource_access: { [AUDIENCE]: { roles: ['editor'] } } }, globex: { resource_access: { [AUDIENCE]: { roles: ['viewer'] } } } } });
+  const as = (t: string, org: string) => app.inject({ url: `/api/o/${org}/edit`, headers: { authorization: `Bearer ${t}` } });
+  assert.equal((await as(twoOrgs, 'acme')).statusCode, 200);
+  assert.equal((await as(twoOrgs, 'globex')).statusCode, 403, 'an editor of acme is a viewer in globex');
+  assert.equal((await as(twoOrgs, 'initech')).statusCode, 403);
+  assert.equal((await as(token(), 'acme')).statusCode, 200, 'a token with a list still works (realm-wide roles, transition)');
 });
 
 test('requireHuman refuses an agent whatever its roles', async () => {
